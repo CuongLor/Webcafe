@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ Hàng</title>
+</head>
+<body>
+    <h1>Giỏ Hàng</h1>
+    {% if cart_items %}
+        <ul>
+            {% for item in cart_items %}
+                <li>{{ item.name }} - {{ item.price }} VNĐ</li>
+            {% endfor %}
+        </ul>
+        <p><b>Tổng:</b> {{ total }} VNĐ</p>
+    {% else %}
+        <p>Giỏ hàng trống.</p>
+    {% endif %}
+    <a href="{{ url_for('home') }}">Quay lại menu</a>
+</body>
+</html>

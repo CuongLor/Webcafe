@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Cafe</title>
+</head>
+<body>
+    <h1>Menu Cafe</h1>
+    <ul>
+        {% for cafe in cafes %}
+            <li>
+                {{ cafe.name }} - {{ cafe.price }} VNĐ 
+                <a href="{{ url_for('add_to_cart', cafe_id=cafe.id) }}">[Thêm vào giỏ]</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('view_cart') }}">Xem giỏ hàng</a>
+</body>
+</html>
